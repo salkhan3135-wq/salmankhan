@@ -1,0 +1,286 @@
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+
+// SalmanKhanPortfolio.jsx
+// Single-file React + Tailwind component. Default export a component that
+// can be dropped into a React app (Create React App, Next.js page, etc.).
+// Tailwind CSS must be configured in the host project. Framer Motion is required.
+
+export default function SalmanKhanPortfolio() {
+  const [mode, setMode] = useState('light');
+  const [selected, setSelected] = useState(null);
+
+  const projects = [
+    {
+      id: 'bat-communications',
+      title: 'Communications Strategy — British Asian Trust (Pakistan)',
+      role: 'Communications Manager — Campaigns, Digital & Content',
+      short: 'Led digital strategy, content pipelines and stakeholder comms for national programs.',
+      details:
+        'Developed integrated communications and digital campaigns across social, email and partner channels. Focus on narrative-driven storytelling, measurement and local partner capacity building.',
+      tags: ['Strategy', 'Digital', 'Campaigns']
+    },
+    {
+      id: 'swat-heritage-film',
+      title: 'Buddhist Heritage — Swat (Documentary/Research)',
+      role: 'Research & Film',
+      short: 'Documentary research and short-form film exploring Swat valley’s Buddhist heritage and local narratives.',
+      details:
+        'Mixed-methods research combined with short film sequences, interviews with local elders, and visual storytelling that links historical heritage with contemporary community identity.',
+      tags: ['Film', 'Research', 'Heritage']
+    },
+    {
+      id: 'humanity-letters',
+      title: 'Humanity Letters — Video Series',
+      role: 'Creator & Scriptwriter',
+      short: '10 short scripts and consistent visual language for a letter-based video series.',
+      details:
+        'Produced ten short-form scripts designed for empathetic, narrative-led social videos. Each script follows a consistent tone and subtle visual motif to create a unified series.',
+      tags: ['Writing', 'Video', 'Series']
+    },
+    {
+      id: 'pashtun-filmmaker',
+      title: 'Pashtun Filmmaker — Studio & Style Experiments',
+      role: 'Director / Visual Creator',
+      short: 'Experimental visuals inspired by local culture and international animation aesthetics.',
+      details:
+        'Explored hybrid visual languages — blending Pashtun cultural motifs with stylised animation references to make culturally-rooted, shareable short films.',
+      tags: ['Visuals', 'Animation', 'Culture']
+    }
+  ];
+
+  const toggleMode = () => setMode(mode === 'light' ? 'dark' : 'light');
+
+  return (
+    <div className={mode === 'light' ? 'bg-white text-gray-900' : 'bg-gray-900 text-gray-100'}>
+      <header className="sticky top-0 backdrop-blur-md bg-opacity-60 border-b border-gray-200 dark:border-gray-800">
+        <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
+          <div className="flex items-center gap-4">
+            <div className="w-10 h-10 rounded-lg flex items-center justify-center bg-gradient-to-br from-indigo-400 to-pink-400 text-white font-semibold">SK</div>
+            <div>
+              <div className="text-sm font-medium">Salman Khan</div>
+              <div className="text-xs opacity-70">Communications · Film · Storytelling</div>
+            </div>
+          </div>
+
+          <nav className="flex items-center gap-4">
+            <a href="#work" className="text-sm hover:underline">Work</a>
+            <a href="#about" className="text-sm hover:underline">About</a>
+            <a href="#contact" className="text-sm hover:underline">Contact</a>
+            <button
+              onClick={toggleMode}
+              aria-label="Toggle color mode"
+              className="ml-2 px-3 py-1 rounded-md border text-sm"
+            >
+              {mode === 'light' ? 'Dark' : 'Light'}
+            </button>
+          </nav>
+        </div>
+      </header>
+
+      <main className="max-w-5xl mx-auto px-6 py-10">
+        {/* HERO */}
+        <section className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center py-8">
+          <div>
+            <motion.h1
+              initial={{ y: 12, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ duration: 0.5 }}
+              className="text-4xl md:text-5xl font-extrabold leading-tight"
+            >
+              I make ideas speak — through film, digital campaigns, and careful storytelling.
+            </motion.h1>
+
+            <motion.p
+              initial={{ y: 8, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ delay: 0.15 }}
+              className="mt-4 text-lg opacity-80"
+            >
+              Hi, I’m <strong>Salman Khan</strong>. I design communications that move people and visuals that hold attention. I blend research, culture and craft to create work with impact.
+            </motion.p>
+
+            <div className="mt-6 flex gap-3">
+              <a href="#work" className="inline-flex items-center px-4 py-2 rounded-md border text-sm">
+                View Work
+              </a>
+              <a href="/resume.pdf" className="inline-flex items-center px-4 py-2 rounded-md bg-black text-white text-sm" download>
+                Download CV
+              </a>
+            </div>
+
+            <div className="mt-8 text-sm opacity-75">
+              <strong>Selected:</strong> Communications strategy, Documentary research, Short-form video, Creative direction.
+            </div>
+          </div>
+
+          <div className="relative">
+            <div className="w-full aspect-video rounded-2xl overflow-hidden border">
+              <motion.img
+                initial={{ scale: 1.03 }}
+                animate={{ scale: 1 }}
+                src="https://images.unsplash.com/photo-1502920917128-1aa500764b6d?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder"
+                alt="Hero visual"
+                className="object-cover w-full h-full"
+              />
+            </div>
+            <div className="mt-3 text-xs opacity-60">Photography and stills — selection</div>
+          </div>
+        </section>
+
+        {/* WORK */}
+        <section id="work" className="py-12">
+          <h2 className="text-2xl font-semibold">Selected Work</h2>
+          <p className="mt-2 text-sm opacity-80">Projects that combine research, visual storytelling and measurable communications.</p>
+
+          <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {projects.map((p) => (
+              <motion.article
+                key={p.id}
+                layout
+                whileHover={{ y: -6 }}
+                className="rounded-xl border p-5 cursor-pointer bg-opacity-60"
+                onClick={() => setSelected(p)}
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <h3 className="font-semibold">{p.title}</h3>
+                    <div className="text-xs opacity-70 mt-1">{p.role}</div>
+                  </div>
+                  <div className="text-xs opacity-60">{p.tags.join(' · ')}</div>
+                </div>
+
+                <p className="mt-4 text-sm opacity-85">{p.short}</p>
+
+                <div className="mt-5 flex items-center gap-3">
+                  <span className="text-xs px-3 py-1 border rounded-full">Case Study</span>
+                  <span className="text-xs opacity-70">Click to view details</span>
+                </div>
+              </motion.article>
+            ))}
+          </div>
+        </section>
+
+        {/* ABOUT */}
+        <section id="about" className="py-12">
+          <h2 className="text-2xl font-semibold">About</h2>
+          <div className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="md:col-span-2 text-sm opacity-90">
+              <p>
+                I work at the intersection of communications, film and research. My projects range from national communications strategy to place-based documentary work in the Swat valley, and short video series designed for social audiences. I focus on minimal design, clear narratives and measurable outcomes.
+              </p>
+
+              <ul className="mt-4 space-y-2">
+                <li>— Communications strategy & campaign design</li>
+                <li>— Documentary research & short-form film</li>
+                <li>— Scriptwriting, series development</li>
+                <li>— Visual direction & motion-led storytelling</li>
+              </ul>
+            </div>
+
+            <div className="rounded-lg border p-4">
+              <div className="text-sm font-medium">Fast facts</div>
+              <dl className="mt-3 text-sm opacity-85 space-y-2">
+                <div>
+                  <dt className="text-xs opacity-70">Location</dt>
+                  <dd>Pakistan</dd>
+                </div>
+                <div>
+                  <dt className="text-xs opacity-70">Email</dt>
+                  <dd><a href="mailto:salman.khan@example.com" className="underline">salman.khan@example.com</a></dd>
+                </div>
+                <div>
+                  <dt className="text-xs opacity-70">Availability</dt>
+                  <dd>Freelance & collaboration</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </section>
+
+        {/* CONTACT */}
+        <section id="contact" className="py-12">
+          <h2 className="text-2xl font-semibold">Contact</h2>
+          <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+            <div className="text-sm opacity-90">
+              <p>Interested in collaborating? I work on projects that combine creative storytelling with clear outcomes. Send a short note and I’ll reply.</p>
+
+              <div className="mt-6">
+                <a href="mailto:salman.khan@example.com?subject=Project%20enquiry" className="inline-block px-4 py-2 border rounded-md text-sm">Email me</a>
+              </div>
+
+              <div className="mt-6 text-xs opacity-70">
+                Or connect: <span className="underline">LinkedIn</span> · <span className="underline">Twitter</span>
+              </div>
+            </div>
+
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                const data = new FormData(e.target);
+                const subject = encodeURIComponent(data.get('subject'));
+                const body = encodeURIComponent(`Hi Salman,%0D%0A%0D%0A${data.get('message')}`);
+                window.location.href = `mailto:salman.khan@example.com?subject=${subject}&body=${body}`;
+              }}
+              className="p-4 border rounded-lg"
+            >
+              <label className="block text-xs opacity-75">Subject</label>
+              <input name="subject" required className="w-full mt-1 p-2 rounded-md border text-sm" />
+
+              <label className="block text-xs opacity-75 mt-3">Message</label>
+              <textarea name="message" rows={5} required className="w-full mt-1 p-2 rounded-md border text-sm" />
+
+              <div className="mt-3 flex justify-end">
+                <button type="submit" className="px-4 py-2 rounded-md bg-black text-white text-sm">Send</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <footer className="py-12 text-center text-sm opacity-70">
+          © {new Date().getFullYear()} Salman Khan — Designs, films and campaigns.
+        </footer>
+      </main>
+
+      {/* Modal: detailed project view */}
+      <AnimatePresence>
+        {selected && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center p-6"
+          >
+            <motion.div
+              initial={{ y: 20, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              exit={{ y: 20, opacity: 0 }}
+              className="max-w-3xl w-full bg-white dark:bg-gray-900 rounded-2xl border p-6"
+            >
+              <div className="flex items-start justify-between">
+                <div>
+                  <h3 className="text-lg font-semibold">{selected.title}</h3>
+                  <div className="text-xs opacity-70">{selected.role}</div>
+                </div>
+                <button onClick={() => setSelected(null)} className="text-sm opacity-80">Close</button>
+              </div>
+
+              <div className="mt-4 text-sm opacity-90">{selected.details}</div>
+
+              <div className="mt-4 flex gap-3">
+                <a className="text-sm px-3 py-1 border rounded-md">View media</a>
+                <a className="text-sm px-3 py-1 border rounded-md">Read notes</a>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <style jsx>{`
+        /* Minimal tweaks so component looks neat when copied into different stacks */
+        :root { --radius: 12px }
+        .rounded-2xl { border-radius: var(--radius) }
+      `}</style>
+    </div>
+  );
+}
